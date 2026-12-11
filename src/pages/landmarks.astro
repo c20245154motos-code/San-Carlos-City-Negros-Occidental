@@ -1,0 +1,292 @@
+---
+import RevealAnimations from "../components/RevealAnimations.astro";
+import "../styles/global.css";
+
+const landmarks = [
+	{
+		number: "01",
+		type: "Island & coast",
+		name: "Sipaway Island",
+		description: "Take the short crossing from the city and enjoy a quieter island pace. Check boat services, weather, and local access before setting out.",
+		image: "/images/sipaway-crossing.jpg",
+		alt: "A banca travelling between San Carlos City and Sipaway Island",
+		credit: "airforcefe · CC BY 2.0",
+		source: "https://commons.wikimedia.org/wiki/File:Banca_between_San_Carlos_City,_Negros_and_Sipaway_Island_(6493767417).jpg",
+	},
+	{
+		number: "02",
+		type: "Highland view",
+		name: "Mayana Peak",
+		description: "A scenic upland lookout known for wide views over the green ridges and coastal plain. Confirm the route and conditions with local guides.",
+		image: "/images/mayana-peak.jpg",
+		alt: "Mountain scenery at Mayana Peak near San Carlos City",
+		credit: "Jill Silva · CC BY 2.0",
+		source: "https://commons.wikimedia.org/wiki/File:Mayana_Peak.jpg",
+	},
+	{
+		number: "03",
+		type: "Waterfront",
+		name: "San Carlos Port",
+		description: "The city's working port connects the coast with neighboring islands. Enjoy public viewpoints and respect port safety boundaries.",
+		image: "/images/san-carlos-port.jpg",
+		alt: "The port of San Carlos City on the waterfront",
+		credit: "Kingprince2424 · CC0",
+		source: "https://commons.wikimedia.org/wiki/File:Port_of_San_Carlos,_Negros_Occidental.jpg",
+	},
+	{
+		number: "04",
+		type: "City & coastline",
+		name: "San Carlos from above",
+		description: "See the city's coastal setting and the surrounding landscape from an aerial perspective.",
+		image: "/images/san-carlos-aerial.jpg",
+		alt: "Aerial view of San Carlos City and its coastline",
+		credit: "P199 · CC BY-SA 4.0",
+		source: "https://commons.wikimedia.org/wiki/File:San_Carlos_NegOcc_-_aerial.JPG",
+	},
+	{
+		number: "05",
+		type: "Faith & heritage",
+		name: "San Carlos church",
+		description: "A familiar city landmark and a place of worship. Dress respectfully and ask before photographing services or visitors.",
+		image: "/images/san-carlos-church.png",
+		alt: "Church with twin red-roofed towers in San Carlos City",
+		credit: "Photo provided by a local visitor",
+		source: "",
+	},
+	{
+		number: "06",
+		type: "Green escape",
+		name: "A quiet stream",
+		description: "A glimpse of the greener side of the area. Ask locally about the exact location, access, and safe routes before visiting.",
+		image: "/images/san-carlos-stream.png",
+		alt: "A small rocky stream flowing through lush green plants",
+		credit: "Photo provided by a local visitor",
+		source: "",
+	},
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#8f4d38" />
+		<meta name="description" content="Explore coastal, highland, and cultural landmarks in San Carlos City, Negros Occidental." />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+			rel="stylesheet"
+		/>
+		<title>Landmarks | San Carlos City</title>
+	</head>
+	<body>
+		<header class="site-header">
+			<nav class="nav shell" aria-label="Main navigation">
+				<a class="brand" href="/#top" aria-label="San Carlos City home">
+					<span class="brand-seal" aria-hidden="true">SC</span>
+					<span class="brand-name">San Carlos<small>Negros Occidental</small></span>
+				</a>
+				<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+					<span></span><span></span><span class="sr-only">Toggle navigation</span>
+				</button>
+				<div class="nav-links" id="nav-links">
+					<a href="/#discover">Discover</a>
+					<a href="/landmarks/" aria-current="page">Landmarks</a>
+					<a href="/festivals/">Festivals</a>
+					<a href="/visit/#contact-form">Contact</a>
+					<a class="nav-cta" href="/visit/">Plan a visit <span aria-hidden="true">↗</span></a>
+				</div>
+			</nav>
+		</header>
+
+		<main>
+			<section class="page-hero">
+				<div class="page-hero-image" aria-hidden="true"></div>
+				<div class="page-hero-overlay"></div>
+				<div class="shell page-hero-content">
+					<p class="eyebrow"><span></span> San Carlos City · Field guide 01</p>
+					<h1>Places to<br /><em>remember.</em></h1>
+					<p>From the island crossing to the highland views, discover places that tell the story of this coastal city.</p>
+				</div>
+			</section>
+
+			<section class="landmark-section">
+				<div class="shell">
+					<div class="section-intro">
+						<div>
+							<p class="eyebrow eyebrow-dark"><span></span> Find your own way around</p>
+							<h2>A few good<br /><em>places to begin.</em></h2>
+						</div>
+						<p>Conditions, opening hours, transport, and access can change. Check with local guides before travelling, especially for island and upland trips.</p>
+					</div>
+
+					<div class="landmark-grid">
+						{landmarks.map((place) => (
+							<article class="landmark-card">
+								<div class="landmark-image">
+									<img src={place.image} alt={place.alt} loading="lazy" />
+									<span class="landmark-number">{place.number}</span>
+									<span class="landmark-type">{place.type}</span>
+								</div>
+								<div class="landmark-copy">
+									<h3>{place.name}</h3>
+									<p>{place.description}</p>
+									{place.source ? (
+										<a class="photo-credit" href={place.source} target="_blank" rel="noreferrer">{place.credit}</a>
+									) : (
+										<span class="photo-credit">{place.credit}</span>
+									)}
+								</div>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="visit-banner">
+				<div class="shell visit-banner-inner">
+					<div>
+						<p class="eyebrow"><span></span> Make a day of it</p>
+						<h2>Ready to find<br /><em>your next view?</em></h2>
+					</div>
+					<a class="button" href="/visit/">Plan your visit <span aria-hidden="true">↗</span></a>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="shell footer-inner">
+				<a class="brand" href="/#top">
+					<span class="brand-seal" aria-hidden="true">SC</span>
+					<span class="brand-name">San Carlos<small>Negros Occidental</small></span>
+				</a>
+				<p>Independent visitor guide · Please confirm travel details with official local sources.</p>
+				<a href="/#top">Back to home ↑</a>
+			</div>
+		</footer>
+		<RevealAnimations />
+	</body>
+</html>
+
+<style>
+	:root {
+		--forest: #8f4d38;
+		--forest-deep: #50352e;
+		--cream: #fbf6ed;
+		--ink: #352b26;
+		--gold: #e7bb72;
+		--body: "DM Sans", sans-serif;
+		--display: "Playfair Display", Georgia, serif;
+		color: var(--ink);
+		font-family: var(--body);
+		background: var(--cream);
+		scroll-behavior: smooth;
+	}
+	* { box-sizing: border-box; }
+	body { margin: 0; min-width: 320px; }
+	a { color: inherit; }
+	.shell { width: min(1200px, calc(100% - 72px)); margin-inline: auto; }
+	.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+	.site-header { position: absolute; z-index: 5; top: 0; width: 100%; border-bottom: 1px solid rgb(255 255 255 / 24%); color: white; }
+	.nav { display: flex; min-height: 84px; align-items: center; justify-content: space-between; }
+	.brand { display: inline-flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; }
+	.brand-seal { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid rgb(255 255 255 / 65%); border-radius: 50%; box-shadow: inset 0 0 0 4px rgb(255 255 255 / 8%); font-family: var(--display); font-size: 13px; }
+	.brand-name { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+	.brand-name small { display: block; margin-top: 4px; font-size: 8px; font-weight: 400; letter-spacing: .17em; }
+	.nav-links { display: flex; align-items: center; gap: 27px; }
+	.nav-links a { color: rgb(255 255 255 / 80%); font-size: 11px; text-decoration: none; }
+	.nav-links a:hover, .nav-links a[aria-current="page"] { color: white; }
+	.nav-links a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 7px; }
+	.nav-links .nav-cta { display: flex; align-items: center; gap: 15px; border: 1px solid rgb(255 255 255 / 48%); border-radius: 999px; padding: 11px 15px; color: white; }
+	.nav-cta span { color: var(--gold); }
+	.nav-toggle { display: none; }
+
+	.page-hero { position: relative; min-height: 430px; overflow: hidden; background: #584338; color: white; }
+	.page-hero-image { position: absolute; inset: 0; background: url("/images/mayana-peak.jpg") center 48% / cover; }
+	.page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(49 35 28 / 72%), rgb(49 35 28 / 24%)); }
+	.page-hero-content { position: relative; padding-top: 160px; padding-bottom: 55px; }
+	.eyebrow { display: flex; align-items: center; gap: 10px; color: #e7c991; font-size: 9px; font-weight: 700; letter-spacing: .18em; line-height: 1.6; text-transform: uppercase; }
+	.eyebrow > span { width: 26px; height: 1px; background: currentColor; }
+	.page-hero h1 { margin: 22px 0 16px; font-family: var(--display); font-size: clamp(58px, 8vw, 88px); font-weight: 500; letter-spacing: -.055em; line-height: .92; }
+	.page-hero h1 em { color: var(--gold); font-weight: 500; }
+	.page-hero-content > p:last-child { max-width: 440px; margin: 0; color: rgb(255 255 255 / 78%); font-size: 13px; line-height: 1.8; }
+	.landmark-section { padding-block: 82px 100px; }
+	.section-intro { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 35px; }
+	.eyebrow-dark { color: #966345; }
+	h2 { margin: 17px 0 0; font-family: var(--display); font-size: clamp(42px, 5vw, 62px); font-weight: 500; letter-spacing: -.045em; line-height: 1; }
+	h2 em { color: #987b63; font-weight: 500; }
+	.section-intro > p { max-width: 380px; margin: 0 0 4px; color: #747067; font-size: 11px; line-height: 1.9; }
+	.landmark-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+	.landmark-card { overflow: hidden; border: 1px solid rgb(53 43 38 / 8%); background: white; }
+	.landmark-image { position: relative; height: 240px; overflow: hidden; background: #d7d2c4; }
+	.landmark-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+	.landmark-card:hover .landmark-image img { transform: scale(1.035); }
+	.landmark-image::after { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(35 31 25 / 43%), transparent 58%); content: ""; pointer-events: none; }
+	.landmark-number, .landmark-type { position: absolute; z-index: 1; color: white; }
+	.landmark-number { top: 15px; left: 16px; font-family: var(--display); font-size: 14px; }
+	.landmark-type { right: 15px; bottom: 13px; font-size: 8px; letter-spacing: .14em; text-transform: uppercase; }
+	.landmark-copy { min-height: 205px; padding: 19px 19px 16px; }
+	.landmark-copy h3 { margin: 0; font-family: var(--display); font-size: 23px; font-weight: 500; }
+	.landmark-copy > p { margin: 9px 0 15px; color: #706d65; font-size: 10px; line-height: 1.8; }
+	.photo-credit { color: #87533c; font-size: 8px; text-underline-offset: 3px; }
+	.visit-banner { background: #f0e5d2; }
+	.visit-banner-inner { display: flex; min-height: 290px; align-items: center; justify-content: space-between; gap: 28px; }
+	.visit-banner h2 { font-size: clamp(42px, 5vw, 60px); }
+	.button { display: inline-flex; min-height: 47px; align-items: center; justify-content: center; gap: 25px; border-radius: 999px; padding: 0 19px; background: var(--forest-deep); color: white; font-size: 11px; font-weight: 700; text-decoration: none; transition: transform .2s ease, background .2s ease; }
+	.button:hover { transform: translateY(-2px); background: var(--forest); }
+	.site-footer { background: var(--forest-deep); color: white; }
+	.footer-inner { display: flex; min-height: 112px; align-items: center; justify-content: space-between; gap: 25px; }
+	.footer-inner > p, .footer-inner > a:last-child { margin: 0; color: rgb(255 255 255 / 62%); font-size: 9px; line-height: 1.7; text-decoration: none; }
+
+	@media (max-width: 800px) {
+		.shell { width: calc(100% - 48px); }
+		.landmark-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.landmark-section { padding-block: 65px 75px; }
+	}
+	@media (max-width: 560px) {
+		.shell { width: calc(100% - 40px); }
+		.nav { min-height: 72px; }
+		.brand-seal { width: 39px; height: 39px; }
+		.brand-name { font-size: 10px; }
+		.brand-name small { font-size: 7px; }
+		.nav-toggle { display: flex; width: 40px; height: 40px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid rgb(255 255 255 / 40%); border-radius: 50%; background: transparent; color: white; }
+		.nav-toggle > span:not(.sr-only) { width: 14px; height: 1px; background: white; }
+		.nav-links { position: absolute; top: 71px; left: 14px; right: 14px; display: none; flex-direction: column; align-items: stretch; gap: 0; border: 1px solid rgb(255 255 255 / 12%); border-radius: 10px; background: var(--forest-deep); padding: 10px 17px; }
+		.nav-links.open { display: flex; }
+		.nav-links a { padding: 12px 4px; }
+		.nav-links .nav-cta { justify-content: center; margin-block: 5px; }
+		.page-hero { min-height: 410px; }
+		.page-hero-content { padding-top: 145px; }
+		.page-hero h1 { font-size: 62px; }
+		.section-intro { display: block; }
+		.section-intro > p { margin-top: 16px; }
+		.landmark-grid { grid-template-columns: 1fr; gap: 14px; }
+		.landmark-image { height: 245px; }
+		.landmark-copy { min-height: 0; }
+		.visit-banner-inner { min-height: 260px; align-items: flex-start; justify-content: center; flex-direction: column; padding-block: 35px; }
+		.footer-inner { min-height: auto; align-items: flex-start; flex-direction: column; padding-block: 23px; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		*, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+	}
+</style>
+
+<script>
+	const navToggle = document.querySelector(".nav-toggle");
+	const navLinks = document.querySelector("#nav-links");
+
+	navToggle?.addEventListener("click", () => {
+		const isOpen = navToggle.getAttribute("aria-expanded") !== "true";
+		navToggle.setAttribute("aria-expanded", String(isOpen));
+		navLinks?.classList.toggle("open", isOpen);
+	});
+
+	navLinks?.querySelectorAll("a").forEach((link) => {
+		link.addEventListener("click", () => {
+			navToggle?.setAttribute("aria-expanded", "false");
+			navLinks.classList.remove("open");
+		});
+	});
+</script>

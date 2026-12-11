@@ -1,0 +1,245 @@
+---
+import { festivals } from "../data/festivals";
+import RevealAnimations from "../components/RevealAnimations.astro";
+import "../styles/global.css";
+
+const etiquette = [
+	{
+		number: "01",
+		title: "Ask before taking close-up photos",
+		detail: "Performers and residents are part of the celebration, not props. Ask permission before photographing individuals.",
+	},
+	{
+		number: "02",
+		title: "Respect processions and performance routes",
+		detail: "Follow marshal instructions, keep routes clear, and watch for temporary road closures.",
+	},
+	{
+		number: "03",
+		title: "Dress and behave respectfully",
+		detail: "Be mindful around churches and religious observances. Follow posted guidance and local customs.",
+	},
+	{
+		number: "04",
+		title: "Leave the place as you found it",
+		detail: "Use bins, carry out litter, stay within public areas, and support local community activities respectfully.",
+	},
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#8f4d38" />
+		<meta name="description" content="Discover Pintaflores and community celebrations in San Carlos City, Negros Occidental, with visitor etiquette and travel tips." />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+		<title>Festivals &amp; Culture | San Carlos City</title>
+	</head>
+	<body>
+		<header class="site-header">
+			<nav class="nav shell" aria-label="Main navigation">
+				<a class="brand" href="/#top" aria-label="San Carlos City home">
+					<span class="brand-seal" aria-hidden="true">SC</span>
+					<span class="brand-name">San Carlos<small>Negros Occidental</small></span>
+				</a>
+				<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+					<span></span><span></span><span class="sr-only">Toggle navigation</span>
+				</button>
+				<div class="nav-links" id="nav-links">
+					<a href="/#discover">Discover</a>
+					<a href="/landmarks/">Landmarks</a>
+					<a href="/festivals/" aria-current="page">Festivals</a>
+					<a href="/visit/">Visitor guide</a>
+					<a class="nav-cta" href="/visit/#contact-form">Contact <span aria-hidden="true">↗</span></a>
+				</div>
+			</nav>
+		</header>
+
+		<main>
+			<section class="page-hero">
+				<div class="page-hero-image" aria-hidden="true"></div>
+				<div class="page-hero-overlay"></div>
+				<div class="shell page-hero-content">
+					<p class="eyebrow"><span></span> San Carlos City · Field guide 02</p>
+					<h1>Culture in<br /><em>motion.</em></h1>
+					<p>Join the city in celebrating its colors, creativity, and community traditions.</p>
+				</div>
+				<p class="photo-credit shell">Festival image: <a href="https://commons.wikimedia.org/wiki/File:Pintaflores_Queen.jpg" target="_blank" rel="noreferrer">Francisco Pajares Jr. / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></p>
+			</section>
+
+			<section class="festival-section">
+				<div class="shell">
+					<div class="section-intro">
+						<div>
+							<p class="eyebrow eyebrow-dark"><span></span> Gather, celebrate, belong</p>
+							<h2>Days that bring<br /><em>us together.</em></h2>
+						</div>
+						<p>Dates and programs can change. Treat these as cultural starting points, then confirm current schedules and visitor access with official city and local community announcements.</p>
+					</div>
+					<div class="festival-grid">
+						{festivals.map((event) => (
+							<article class="festival-card" data-reveal>
+								<div class="festival-card-top">
+									<span class="festival-number">{event.number}</span>
+									<span class="festival-type">{event.type}</span>
+								</div>
+								<p class="festival-season">{event.month}</p>
+								<h3>{event.name}</h3>
+								<p class="festival-detail">{event.detail}</p>
+								<span class="festival-mark" aria-hidden="true">✳</span>
+							</article>
+						))}
+					</div>
+					<a class="official-link" href="https://www.facebook.com/SanCarlosCityNegrosOfficial/" target="_blank" rel="noreferrer">Check current city announcements <span aria-hidden="true">↗</span></a>
+				</div>
+			</section>
+
+			<section class="etiquette-section">
+				<div class="shell etiquette-layout">
+					<div class="etiquette-heading">
+						<p class="eyebrow"><span></span> Be a thoughtful guest</p>
+						<h2>Celebrate with<br /><em>care.</em></h2>
+						<p>A little respect goes a long way when sharing public celebrations with the people who make them special.</p>
+					</div>
+					<div class="tips-list">
+						{etiquette.map((tip) => (
+							<article class="tip" data-reveal>
+								<span>{tip.number}</span>
+								<div><h3>{tip.title}</h3><p>{tip.detail}</p></div>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="closing">
+				<div class="shell closing-inner">
+					<div><p class="eyebrow eyebrow-dark"><span></span> Make the journey easy</p><h2>Plan your<br /><em>visit.</em></h2></div>
+					<a class="button" href="/visit/">Visitor information <span aria-hidden="true">↗</span></a>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="shell footer-inner">
+				<a class="brand" href="/#top"><span class="brand-seal" aria-hidden="true">SC</span><span class="brand-name">San Carlos<small>Negros Occidental</small></span></a>
+				<p>Independent visitor guide · Please confirm schedules with official local sources.</p>
+				<a href="/#top">Back to home ↑</a>
+			</div>
+		</footer>
+		<RevealAnimations />
+	</body>
+</html>
+
+<style>
+	:root { --forest: #8f4d38; --deep: #50352e; --cream: #fbf6ed; --ink: #352b26; --gold: #e7bb72; --body: "DM Sans", sans-serif; --display: "Playfair Display", Georgia, serif; color: var(--ink); background: var(--cream); font-family: var(--body); scroll-behavior: smooth; }
+	* { box-sizing: border-box; }
+	body { margin: 0; min-width: 320px; }
+	a { color: inherit; }
+	.shell { width: min(1200px, calc(100% - 72px)); margin-inline: auto; }
+	.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+	.site-header { position: absolute; z-index: 5; top: 0; width: 100%; border-bottom: 1px solid rgb(255 255 255 / 24%); color: white; }
+	.nav { display: flex; min-height: 84px; align-items: center; justify-content: space-between; }
+	.brand { display: inline-flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; }
+	.brand-seal { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid rgb(255 255 255 / 65%); border-radius: 50%; font-family: var(--display); font-size: 13px; }
+	.brand-name { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+	.brand-name small { display: block; margin-top: 4px; font-size: 8px; font-weight: 400; letter-spacing: .17em; }
+	.nav-links { display: flex; align-items: center; gap: 24px; }
+	.nav-links a { color: rgb(255 255 255 / 80%); font-size: 11px; text-decoration: none; }
+	.nav-links a:hover, .nav-links a[aria-current="page"] { color: white; }
+	.nav-links a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 7px; }
+	.nav-links .nav-cta { display: flex; align-items: center; gap: 12px; border: 1px solid rgb(255 255 255 / 48%); border-radius: 999px; padding: 11px 15px; color: white; }
+	.nav-cta span { color: var(--gold); }
+	.nav-toggle { display: none; }
+	.page-hero { position: relative; min-height: 440px; overflow: hidden; background: #584338; color: white; }
+	.page-hero-image { position: absolute; inset: 0; background: url("/images/pintaflores-festival.jpg") center 35% / cover; }
+	.page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(49 35 28 / 80%), rgb(49 35 28 / 35%)); }
+	.page-hero-content { position: relative; padding-top: 155px; padding-bottom: 55px; }
+	.eyebrow { display: flex; align-items: center; gap: 10px; color: #e7c991; font-size: 9px; font-weight: 700; letter-spacing: .18em; line-height: 1.6; text-transform: uppercase; }
+	.eyebrow > span { width: 26px; height: 1px; background: currentColor; }
+	.eyebrow-dark { color: #966345; }
+	h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: -.05em; }
+	.page-hero h1 { margin: 20px 0 16px; font-size: clamp(62px, 8vw, 88px); line-height: .93; }
+	.page-hero h1 em { color: var(--gold); font-weight: 500; }
+	.page-hero-content > p:last-child { max-width: 440px; margin: 0; color: rgb(255 255 255 / 80%); font-size: 13px; line-height: 1.8; }
+	.photo-credit { position: relative; margin-top: -28px; padding-bottom: 12px; color: rgb(255 255 255 / 75%); font-size: 8px; }
+	.photo-credit a { color: white; text-underline-offset: 3px; }
+	.festival-section { padding-block: 78px 92px; }
+	.section-intro { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 36px; }
+	h2 { margin: 17px 0 0; font-size: clamp(43px, 5vw, 62px); line-height: 1; }
+	h2 em { color: #987b63; font-weight: 500; }
+	.section-intro > p { max-width: 390px; margin: 0 0 4px; color: #747067; font-size: 11px; line-height: 1.9; }
+	.festival-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+	.festival-card { position: relative; min-height: 215px; overflow: hidden; border: 1px solid rgb(53 43 38 / 10%); background: #fffdf8; padding: 23px 25px; }
+	.festival-card::after { position: absolute; right: -40px; bottom: -55px; width: 170px; height: 170px; border: 1px solid rgb(143 77 56 / 13%); border-radius: 50%; content: ""; }
+	.festival-card-top { display: flex; align-items: center; justify-content: space-between; }
+	.festival-number { color: #966345; font-family: var(--display); font-size: 15px; }
+	.festival-type { color: #8f7966; font-size: 8px; letter-spacing: .15em; text-transform: uppercase; }
+	.festival-season { margin: 20px 0 7px; color: #8b8b7d; font-size: 9px; letter-spacing: .05em; text-transform: uppercase; }
+	.festival-card h3 { position: relative; z-index: 1; margin: 0; font-family: var(--display); font-size: 26px; font-weight: 500; }
+	.festival-detail { position: relative; z-index: 1; max-width: 460px; margin: 10px 0 0; color: #706d65; font-size: 10px; line-height: 1.8; }
+	.festival-mark { position: absolute; right: 24px; bottom: 17px; color: #b68255; font-size: 24px; }
+	.official-link { display: inline-flex; gap: 18px; margin-top: 24px; color: #81533c; font-size: 10px; font-weight: 700; text-underline-offset: 4px; }
+	.etiquette-section { background: var(--deep); color: white; padding-block: 82px; }
+	.etiquette-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 75px; }
+	.etiquette-heading h2 em { color: #d7bb8e; }
+	.etiquette-heading > p:last-child { max-width: 310px; color: rgb(255 255 255 / 68%); font-size: 11px; line-height: 1.8; }
+	.tips-list { border-top: 1px solid rgb(255 255 255 / 20%); }
+	.tip { display: grid; grid-template-columns: 35px 1fr; gap: 16px; border-bottom: 1px solid rgb(255 255 255 / 20%); padding: 18px 0; }
+	.tip > span { color: var(--gold); font-family: var(--display); font-size: 14px; }
+	.tip h3 { margin: 0; font-family: var(--display); font-size: 19px; font-weight: 500; }
+	.tip p { margin: 6px 0 0; color: rgb(255 255 255 / 64%); font-size: 10px; line-height: 1.8; }
+	.closing { background: #f0e5d2; }
+	.closing-inner { display: flex; min-height: 260px; align-items: center; justify-content: space-between; gap: 28px; }
+	.button { display: inline-flex; min-height: 47px; align-items: center; justify-content: center; gap: 23px; border-radius: 999px; padding: 0 19px; background: var(--deep); color: white; font-size: 11px; font-weight: 700; text-decoration: none; }
+	.site-footer { background: var(--deep); color: white; }
+	.footer-inner { display: flex; min-height: 112px; align-items: center; justify-content: space-between; gap: 25px; }
+	.footer-inner > p, .footer-inner > a:last-child { margin: 0; color: rgb(255 255 255 / 62%); font-size: 9px; text-decoration: none; }
+	@media (max-width: 800px) {
+		.shell { width: calc(100% - 48px); }
+		.etiquette-layout { grid-template-columns: 1fr; gap: 28px; }
+	}
+	@media (max-width: 560px) {
+		.shell { width: calc(100% - 40px); }
+		.nav { min-height: 72px; }
+		.brand-seal { width: 39px; height: 39px; }
+		.brand-name { font-size: 10px; }
+		.brand-name small { font-size: 7px; }
+		.nav-toggle { display: flex; width: 40px; height: 40px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid rgb(255 255 255 / 40%); border-radius: 50%; background: transparent; color: white; }
+		.nav-toggle > span:not(.sr-only) { width: 14px; height: 1px; background: white; }
+		.nav-links { position: absolute; top: 71px; left: 14px; right: 14px; display: none; flex-direction: column; align-items: stretch; gap: 0; border: 1px solid rgb(255 255 255 / 12%); border-radius: 10px; background: var(--deep); padding: 10px 17px; }
+		.nav-links.open { display: flex; }
+		.nav-links a { padding: 12px 4px; }
+		.nav-links .nav-cta { justify-content: center; margin-block: 5px; }
+		.page-hero { min-height: 425px; }
+		.page-hero-content { padding-top: 145px; }
+		.page-hero h1 { font-size: 64px; }
+		.section-intro { display: block; }
+		.section-intro > p { margin-top: 16px; }
+		.festival-section, .etiquette-section { padding-block: 62px; }
+		.festival-grid { grid-template-columns: 1fr; }
+		.closing-inner { min-height: 250px; align-items: flex-start; justify-content: center; flex-direction: column; }
+		.footer-inner { min-height: auto; align-items: flex-start; flex-direction: column; padding-block: 23px; }
+	}
+	@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+</style>
+
+<script>
+	const navToggle = document.querySelector(".nav-toggle");
+	const navLinks = document.querySelector("#nav-links");
+	navToggle?.addEventListener("click", () => {
+		const isOpen = navToggle.getAttribute("aria-expanded") !== "true";
+		navToggle.setAttribute("aria-expanded", String(isOpen));
+		navLinks?.classList.toggle("open", isOpen);
+	});
+	navLinks?.querySelectorAll("a").forEach((link) => {
+		link.addEventListener("click", () => {
+			navToggle?.setAttribute("aria-expanded", "false");
+			navLinks.classList.remove("open");
+		});
+	});
+</script>

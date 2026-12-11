@@ -1,0 +1,206 @@
+---
+import ContactForm from "../components/ContactForm.astro";
+import RevealAnimations from "../components/RevealAnimations.astro";
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#8f4d38" />
+		<meta name="description" content="Plan a trip to San Carlos City, Negros Occidental: transport options, seasonal guidance, tourism desk information, and visitor inquiry form." />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+		<title>Visitor Guide | San Carlos City</title>
+	</head>
+	<body>
+		<header class="site-header">
+			<nav class="nav shell" aria-label="Main navigation">
+				<a class="brand" href="/#top" aria-label="San Carlos City home">
+					<span class="brand-seal" aria-hidden="true">SC</span>
+					<span class="brand-name">San Carlos<small>Negros Occidental</small></span>
+				</a>
+				<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+					<span></span><span></span><span class="sr-only">Toggle navigation</span>
+				</button>
+				<div class="nav-links" id="nav-links">
+					<a href="/#discover">Discover</a>
+					<a href="/landmarks/">Landmarks</a>
+					<a href="/festivals/">Festivals</a>
+					<a href="/visit/" aria-current="page">Visitor guide</a>
+					<a class="nav-cta" href="#contact-form">Contact <span aria-hidden="true">↗</span></a>
+				</div>
+			</nav>
+		</header>
+
+		<main>
+			<section class="page-hero">
+				<div class="page-hero-image" aria-hidden="true"></div>
+				<div class="page-hero-overlay"></div>
+				<div class="shell page-hero-content">
+					<p class="eyebrow"><span></span> San Carlos City · Field guide 03</p>
+					<h1>Come prepared.<br /><em>Leave inspired.</em></h1>
+					<p>Practical notes for getting here, choosing your season, and reaching out before your visit.</p>
+				</div>
+			</section>
+
+			<section class="visit-section">
+				<div class="shell">
+					<div class="section-intro">
+						<div><p class="eyebrow eyebrow-dark"><span></span> Before you set out</p><h2>A smoother<br /><em>way to visit.</em></h2></div>
+						<p>Schedules and service availability can change with weather, holidays, and local conditions. Confirm directly with transport operators and city channels.</p>
+					</div>
+					<div class="info-grid">
+						<article class="info-card" data-reveal>
+							<span class="info-number">01 · GETTING HERE</span>
+							<h3>By sea</h3>
+							<p>Passenger and vehicle ferry services connect Toledo City, Cebu, with San Carlos Port. Check the operator’s latest timetable, fares, and port instructions before travel.</p>
+							<a href="https://www.google.com/maps/search/?api=1&query=San+Carlos+Port+Negros+Occidental" target="_blank" rel="noreferrer">Find San Carlos Port <span aria-hidden="true">↗</span></a>
+						</article>
+						<article class="info-card" data-reveal>
+							<span class="info-number">02 · OVERLAND</span>
+							<h3>From Negros towns</h3>
+							<p>Bus and van routes connect San Carlos with other parts of Negros, including Bacolod. Confirm departure points, fares, and operating hours locally.</p>
+							<a href="https://www.google.com/maps/search/?api=1&query=San+Carlos+City+Negros+Occidental" target="_blank" rel="noreferrer">Explore the city map <span aria-hidden="true">↗</span></a>
+						</article>
+						<article class="info-card info-card-wide" data-reveal>
+							<span class="info-number">03 · WHEN TO GO</span>
+							<h3>Choose your season</h3>
+							<p>The Philippines generally has a dry season from December to May and a rainy season from June to November. December–February is typically cooler and is a good starting point for comfortable outdoor sightseeing; March–May is hotter. For outdoor plans, check local forecasts and ferry advisories close to your travel date.</p>
+							<a href="https://www.pagasa.dost.gov.ph/information/climate-philippines" target="_blank" rel="noreferrer">Read PAGASA climate guidance <span aria-hidden="true">↗</span></a>
+						</article>
+						<article class="info-card info-card-wide office-card" data-reveal>
+							<span class="info-number">04 · TOURISM DESK</span>
+							<h3>Confirm before dropping by</h3>
+							<p>Tourism desk hours and availability may differ from general City Hall hours. General Philippine city-government office hours are commonly weekdays, around 8:00 AM–5:00 PM, but this schedule is not confirmed for the San Carlos tourism desk. Please verify directly, especially around holidays.</p>
+							<a href="https://www.facebook.com/SanCarlosCityNegrosOfficial/" target="_blank" rel="noreferrer">Contact the City Government of San Carlos City <span aria-hidden="true">↗</span></a>
+						</article>
+					</div>
+					<p class="info-note">Seasonal guidance is general for the Philippines, not a local forecast. Weather varies by year and location.</p>
+				</div>
+			</section>
+
+			<section class="contact-section" id="contact-form">
+				<div class="shell contact-grid">
+					<div class="contact-copy">
+						<p class="eyebrow"><span></span> Tourism inquiry &amp; visitor feedback</p>
+						<h2>Need a hand<br />planning <em>your visit?</em></h2>
+						<p>Send a question or share feedback about this guide. Please do not include sensitive personal information.</p>
+						<p class="contact-note">This form sends email only when the site's Resend settings are configured. For official schedules and services, contact the City Government directly.</p>
+					</div>
+					<ContactForm />
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="shell footer-inner">
+				<a class="brand" href="/#top"><span class="brand-seal" aria-hidden="true">SC</span><span class="brand-name">San Carlos<small>Negros Occidental</small></span></a>
+				<p>Independent visitor guide · Details should be confirmed before travel.</p>
+				<a href="/#top">Back to home ↑</a>
+			</div>
+		</footer>
+		<RevealAnimations />
+	</body>
+</html>
+
+<style>
+	:root { --forest: #8f4d38; --deep: #50352e; --cream: #fbf6ed; --ink: #352b26; --gold: #e7bb72; --body: "DM Sans", sans-serif; --display: "Playfair Display", Georgia, serif; color: var(--ink); background: var(--cream); font-family: var(--body); scroll-behavior: smooth; }
+	* { box-sizing: border-box; }
+	body { margin: 0; min-width: 320px; }
+	a { color: inherit; }
+	.shell { width: min(1200px, calc(100% - 72px)); margin-inline: auto; }
+	.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+	.site-header { position: absolute; z-index: 5; top: 0; width: 100%; border-bottom: 1px solid rgb(255 255 255 / 24%); color: white; }
+	.nav { display: flex; min-height: 84px; align-items: center; justify-content: space-between; }
+	.brand { display: inline-flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; }
+	.brand-seal { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid rgb(255 255 255 / 65%); border-radius: 50%; font-family: var(--display); font-size: 13px; }
+	.brand-name { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+	.brand-name small { display: block; margin-top: 4px; font-size: 8px; font-weight: 400; letter-spacing: .17em; }
+	.nav-links { display: flex; align-items: center; gap: 24px; }
+	.nav-links a { color: rgb(255 255 255 / 80%); font-size: 11px; text-decoration: none; }
+	.nav-links a:hover, .nav-links a[aria-current="page"] { color: white; }
+	.nav-links a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 7px; }
+	.nav-links .nav-cta { display: flex; align-items: center; gap: 12px; border: 1px solid rgb(255 255 255 / 48%); border-radius: 999px; padding: 11px 15px; color: white; }
+	.nav-cta span { color: var(--gold); }
+	.nav-toggle { display: none; }
+	.page-hero { position: relative; min-height: 430px; overflow: hidden; background: #584338; color: white; }
+	.page-hero-image { position: absolute; inset: 0; background: url("/images/san-carlos-port.jpg") center 52% / cover; }
+	.page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(49 35 28 / 80%), rgb(49 35 28 / 28%)); }
+	.page-hero-content { position: relative; padding-top: 155px; padding-bottom: 55px; }
+	.eyebrow { display: flex; align-items: center; gap: 10px; color: #e7c991; font-size: 9px; font-weight: 700; letter-spacing: .18em; line-height: 1.6; text-transform: uppercase; }
+	.eyebrow > span { width: 26px; height: 1px; background: currentColor; }
+	.eyebrow-dark { color: #966345; }
+	h1, h2 { font-family: var(--display); font-weight: 500; letter-spacing: -.05em; }
+	.page-hero h1 { max-width: 760px; margin: 20px 0 16px; font-size: clamp(53px, 7vw, 78px); line-height: .98; }
+	.page-hero h1 em { color: var(--gold); font-weight: 500; }
+	.page-hero-content > p:last-child { max-width: 440px; margin: 0; color: rgb(255 255 255 / 80%); font-size: 13px; line-height: 1.8; }
+	.visit-section { padding-block: 78px 88px; }
+	.section-intro { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 35px; }
+	h2 { margin: 17px 0 0; font-size: clamp(43px, 5vw, 62px); line-height: 1; }
+	h2 em { color: #987b63; font-weight: 500; }
+	.section-intro > p { max-width: 390px; margin: 0 0 4px; color: #747067; font-size: 11px; line-height: 1.9; }
+	.info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+	.info-card { min-height: 223px; border: 1px solid rgb(53 43 38 / 10%); background: #fffdf8; padding: 23px 25px; }
+	.info-number { color: #966345; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
+	.info-card h3 { margin: 15px 0 9px; font-family: var(--display); font-size: 25px; font-weight: 500; }
+	.info-card > p { margin: 0 0 17px; color: #706d65; font-size: 10px; line-height: 1.8; }
+	.info-card > a { color: #87533c; font-size: 9px; font-weight: 700; text-underline-offset: 3px; }
+	.info-card-wide { grid-column: span 2; min-height: 0; }
+	.office-card { background: #f0e5d2; }
+	.info-note { margin: 18px 0 0; color: #77746a; font-size: 9px; line-height: 1.8; }
+	.contact-section { background: var(--deep); color: white; padding-block: 82px; }
+	.contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; }
+	.contact-copy h2 em { color: #d7bb8e; }
+	.contact-copy > p:not(.eyebrow) { max-width: 370px; color: rgb(255 255 255 / 70%); font-size: 11px; line-height: 1.85; }
+	.contact-note { margin-top: 25px; border-left: 2px solid var(--gold); padding-left: 13px; font-size: 9px !important; }
+	.site-footer { background: var(--deep); color: white; border-top: 1px solid rgb(255 255 255 / 12%); }
+	.footer-inner { display: flex; min-height: 112px; align-items: center; justify-content: space-between; gap: 25px; }
+	.footer-inner > p, .footer-inner > a:last-child { margin: 0; color: rgb(255 255 255 / 62%); font-size: 9px; text-decoration: none; }
+	@media (max-width: 800px) {
+		.shell { width: calc(100% - 48px); }
+		.contact-grid { grid-template-columns: 1fr; gap: 30px; }
+	}
+	@media (max-width: 560px) {
+		.shell { width: calc(100% - 40px); }
+		.nav { min-height: 72px; }
+		.brand-seal { width: 39px; height: 39px; }
+		.brand-name { font-size: 10px; }
+		.brand-name small { font-size: 7px; }
+		.nav-toggle { display: flex; width: 40px; height: 40px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid rgb(255 255 255 / 40%); border-radius: 50%; background: transparent; color: white; }
+		.nav-toggle > span:not(.sr-only) { width: 14px; height: 1px; background: white; }
+		.nav-links { position: absolute; top: 71px; left: 14px; right: 14px; display: none; flex-direction: column; align-items: stretch; gap: 0; border: 1px solid rgb(255 255 255 / 12%); border-radius: 10px; background: var(--deep); padding: 10px 17px; }
+		.nav-links.open { display: flex; }
+		.nav-links a { padding: 12px 4px; }
+		.nav-links .nav-cta { justify-content: center; margin-block: 5px; }
+		.page-hero { min-height: 420px; }
+		.page-hero-content { padding-top: 145px; }
+		.page-hero h1 { font-size: 54px; }
+		.section-intro { display: block; }
+		.section-intro > p { margin-top: 16px; }
+		.visit-section, .contact-section { padding-block: 62px; }
+		.info-grid { grid-template-columns: 1fr; }
+		.info-card-wide { grid-column: auto; }
+		.footer-inner { min-height: auto; align-items: flex-start; flex-direction: column; padding-block: 23px; }
+	}
+	@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+</style>
+
+<script>
+	const navToggle = document.querySelector(".nav-toggle");
+	const navLinks = document.querySelector("#nav-links");
+	navToggle?.addEventListener("click", () => {
+		const isOpen = navToggle.getAttribute("aria-expanded") !== "true";
+		navToggle.setAttribute("aria-expanded", String(isOpen));
+		navLinks?.classList.toggle("open", isOpen);
+	});
+	navLinks?.querySelectorAll("a").forEach((link) => {
+		link.addEventListener("click", () => {
+			navToggle?.setAttribute("aria-expanded", "false");
+			navLinks.classList.remove("open");
+		});
+	});
+</script>
